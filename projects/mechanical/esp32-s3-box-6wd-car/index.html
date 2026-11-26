@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESP32-S3-BOX Rocker-Bogie Rover | bude-made-3d-vault</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="tag">ESP32-S3-BOX-3 · ROCKER-BOGIE · 6× N20 · FPV CAM</div>
+      <h1>6WD Rocker-Bogie Rover</h1>
+      <p class="desc">A Mars-rover-style 6-wheel rover: rockers, bogies and a differential bar keep all six wheels on the ground over bumps. 6× N20 motors on bought 43 mm wheels, ESP32-S3-BOX-3 on its DOCK, a XIAO ESP32S3 Sense FPV camera, and a Mi Power Bank that slides in from the rear. Every printed part bolts together with M3 hardware.</p>
+
+      <section class="card">
+        <h2>Test Drive (Skid-Steer)</h2>
+        <div class="drive-pad">
+          <div></div><button id="btnFwd" class="drv">▲ FWD</button><div></div>
+          <button id="btnLeft" class="drv">◄ LEFT</button>
+          <button id="btnStop" class="drv stop">■</button>
+          <button id="btnRight" class="drv">RIGHT ►</button>
+          <div></div><button id="btnRev" class="drv">▼ REV</button><div></div>
+        </div>
+        <div class="rpm-row">
+          <span>Left 3× N20: <b id="rpmL">0 RPM</b></span>
+          <span>Right 3× N20: <b id="rpmR">0 RPM</b></span>
+        </div>
+        <label class="check"><input id="lights" type="checkbox"> Headlights on (L) · steer to see the amber indicators</label>
+      </section>
+
+      <section class="card">
+        <h2>Assembly & Inspection</h2>
+        <div class="segmented" id="viewMode">
+          <button data-mode="assembled" class="active">Assembled</button>
+          <button data-mode="exploded">Exploded</button>
+          <button data-mode="printbed">Print Parts</button>
+        </div>
+        <label class="check"><input id="articulate" type="checkbox"> Articulate the suspension (rockers counter-rotate through the diff bar)</label>
+        <label class="check"><input id="xray" type="checkbox" checked> Show electronics inside the body (bank, TB6612, camera)</label>
+      </section>
+
+      <section class="card">
+        <h2>Hardware Specs</h2>
+        <div class="specs">
+          <div><span>Size</span><strong>≈ 173 × 215 × 139 mm</strong></div>
+          <div><span>Suspension</span><strong>Rocker-bogie + diff bar</strong></div>
+          <div><span>Wheelbase / Track</span><strong>130 / 196 mm</strong></div>
+          <div><span>Body clearance</span><strong>35 mm</strong></div>
+          <div><span>Drive</span><strong>6× N20 · TB6612FNG</strong></div>
+          <div><span>Wheels</span><strong>6× Ø43 mm (bought)</strong></div>
+          <div><span>Brain</span><strong>BOX-3 + DOCK</strong></div>
+          <div><span>Camera</span><strong>XIAO ESP32S3 Sense</strong></div>
+          <div><span>Power</span><strong>Mi Power Bank 3i · 5 V</strong></div>
+          <div><span>Hardware</span><strong>M3 only</strong></div>
+        </div>
+      </section>
+    </aside>
+
+    <main class="stage">
+      <div id="canvas-wrap"></div>
+      <div class="hint">W/A/S/D or arrow keys to drive · L toggles headlights · Drag to orbit</div>
+    </main>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
