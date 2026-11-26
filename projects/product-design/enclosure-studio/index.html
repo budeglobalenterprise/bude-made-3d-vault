@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enclosure Studio Pro | bude-made-3d-vault</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="workstation">
+    <!-- LEFT INSPECTOR: PARAMETERS -->
+    <aside class="panel left-panel">
+      <header class="brand">
+        <div class="brand-tag">BUDE-MADE-3D-VAULT · CAD STUDIO</div>
+        <h1>Enclosure Studio</h1>
+        <p>Parametric electronics CAD with real wall cutouts, DFM checks, and binary STL + SCAD export.</p>
+      </header>
+
+      <section class="group">
+        <h2>Hardware Footprint</h2>
+        <select id="preset">
+          <option value="esp32">ESP32-DevKitC (54.5 × 28.0 mm)</option>
+          <option value="rpi5">Raspberry Pi 4 / 5 (85.0 × 56.0 mm)</option>
+          <option value="arduino_uno">Arduino Uno R3 (68.6 × 53.3 mm)</option>
+          <option value="lm2596">LM2596 Buck Converter (43.0 × 21.0 mm)</option>
+          <option value="custom">Custom PCB</option>
+        </select>
+        <div class="grid-2 mt-8">
+          <label>PCB Length (mm)<input id="pcbL" type="number" min="20" max="220" step="0.5"></label>
+          <label>PCB Width (mm)<input id="pcbW" type="number" min="20" max="180" step="0.5"></label>
+          <label>Interior Z (mm)<input id="intZ" type="number" min="10" max="80" step="0.5"></label>
+          <label>PCB Margin (mm)<input id="pcbClr" type="number" min="0.4" max="3.0" step="0.1"></label>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2>Shell & Closure</h2>
+        <div class="grid-2">
+          <label>Wall (mm)<input id="wall" type="number" min="1.2" max="5.0" step="0.2"></label>
+          <label>Corner R (mm)<input id="cornerR" type="number" min="1.0" max="12.0" step="0.5"></label>
+          <label>Closure Type
+            <select id="closure">
+              <option value="lip">Snap-Fit Lip</option>
+              <option value="m3">M3 Heat-Set Bosses</option>
+            </select>
+          </label>
+          <label>Lip Clear. (mm)<input id="lipClr" type="number" min="0.05" max="0.35" step="0.05"></label>
+          <label>Standoff H (mm)<input id="standH" type="number" min="2.0" max="12.0" step="0.5"></label>
+          <label>Standoff Bore
+            <select id="screwD">
+              <option value="2.7">M2.5 (Ø2.7 mm)</option>
+              <option value="3.2">M3 (Ø3.2 mm)</option>
+            </select>
+          </label>
+        </div>
+        <label class="inline-check"><input id="mountEars" type="checkbox"> Side Wall-Mount Ears (M4)</label>
+        <label class="inline-check"><input id="topVents" type="checkbox"> Top Lid Cooling Slots</label>
+      </section>
+
+      <section class="group">
+        <h2>Project Profile</h2>
+        <div class="btn-row">
+          <button id="saveJson" class="btn-secondary">Save .JSON</button>
+          <button id="loadJsonBtn" class="btn-secondary">Load .JSON</button>
+          <input id="loadJsonFile" type="file" accept=".json" hidden>
+        </div>
+      </section>
+    </aside>
+
+    <!-- CENTER VIEWPORT -->
+    <main class="viewport">
+      <div class="top-toolbar">
+        <div class="segmented" id="viewMode">
+          <button data-mode="assembled" class="active">Assembled</button>
+          <button data-mode="exploded">Exploded</button>
+          <button data-mode="printbed">Print Bed</button>
+        </div>
+        <div class="cam-pills">
+          <button data-cam="iso">Iso</button>
+          <button data-cam="top">Top</button>
+          <button data-cam="front">Front</button>
+          <button data-cam="side">Side</button>
+        </div>
+        <label class="toolbar-check"><input id="xray" type="checkbox"> X-Ray + PCB</label>
+        <div class="section-cut">
+          <span>Section Cut</span>
+          <input id="sectionCut" type="range" min="0" max="100" value="100">
+        </div>
+      </div>
+
+      <div id="canvas-wrap"></div>
+
+      <div class="telemetry">
+        <div class="metric"><span>OUTER ENVELOPE</span><strong id="mOuter">—</strong></div>
+        <div class="metric"><span>256×256 BUILD PLATE</span><strong id="mFit">—</strong></div>
+        <div class="metric"><span>VOLUME · PLA · 1.75mm</span><strong id="mMass">—</strong></div>
+        <div class="metric"><span>EST. PRINT TIME</span><strong id="mTime">—</strong></div>
+      </div>
+    </main>
+
+    <!-- RIGHT DOCK: PORTS, DFM & EXPORTS -->
+    <aside class="panel right-panel">
+      <section class="group" style="border-top:none; padding-top:0;">
+        <h2>Wall Cutouts & Ports</h2>
+        <div class="add-port-bar">
+          <select id="connectorLib"></select>
+          <button id="addPort" class="btn-accent">+ Add</button>
+        </div>
+        <div id="portList" class="port-list"></div>
+      </section>
+
+      <section class="group">
+        <h2>DFM & Printability Check</h2>
+        <div id="dfmList" class="dfm-list"></div>
+      </section>
+
+      <section class="group">
+        <h2>Manufacturing Exports</h2>
+        <div class="btn-row">
+          <button id="expBase" class="btn-secondary">Base .STL</button>
+          <button id="expLid" class="btn-secondary">Lid .STL</button>
+        </div>
+        <button id="expBoth" class="btn-primary mt-8">Export Print Plate (.STL)</button>
+        <button id="expScad" class="btn-secondary mt-8">Download OpenSCAD (.SCAD)</button>
+      </section>
+    </aside>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
