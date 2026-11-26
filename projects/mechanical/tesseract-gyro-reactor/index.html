@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tesseract Gyro-Reactor | bude-made-3d-vault</title>
+  <style>
+    :root {
+      --bg: #05070e;
+      --panel: rgba(10, 16, 30, 0.72);
+      --border: rgba(0, 242, 254, 0.25);
+      --cyan: #00f2fe;
+      --violet: #a855f7;
+      --emerald: #10b981;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 45%, #0c1428 0%, var(--bg) 75%);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+    }
+    canvas { display: block; }
+    .hud {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      width: 320px;
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 242, 254, 0.08);
+      z-index: 10;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(0, 242, 254, 0.1);
+      border: 1px solid rgba(0, 242, 254, 0.3);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 18px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #fff, var(--cyan), var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+    .sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+    .ctrl { margin-bottom: 11px; }
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .ctrl label span { color: var(--cyan); font-family: monospace; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+    .btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    button {
+      background: rgba(0, 242, 254, 0.12);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    button:hover {
+      background: rgba(0, 242, 254, 0.25);
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+    button.active {
+      background: linear-gradient(135deg, rgba(0, 242, 254, 0.3), rgba(168, 85, 247, 0.3));
+      border-color: var(--cyan);
+    }
+    .stats {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      font-family: monospace;
+    }
+    .stats b { color: var(--emerald); }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="hud">
+    <div class="badge">4D Hypercube × Kinetic Gimbal</div>
+    <h1>Tesseract Gyro-Reactor</h1>
+    <p class="sub">Real-time 4D stereographic projection inside a 3-axis print-in-place gimbal.</p>
+
+    <div class="ctrl">
+      <label>4D XW Rotation <span id="v-xw">1.00×</span></label>
+      <input id="xw" type="range" min="0" max="3" step="0.05" value="1.0">
+    </div>
+    <div class="ctrl">
+      <label>4D YW / ZW Twist <span id="v-yw">0.65×</span></label>
+      <input id="yw" type="range" min="0" max="3" step="0.05" value="0.65">
+    </div>
+    <div class="ctrl">
+      <label>Gimbal Spin Speed <span id="v-gimbal">1.00×</span></label>
+      <input id="gimbal" type="range" min="0" max="3" step="0.05" value="1.0">
+    </div>
+    <div class="ctrl">
+      <label>4D Camera Distance (w) <span id="v-dist">2.60</span></label>
+      <input id="wdist" type="range" min="1.7" max="4.5" step="0.05" value="2.6">
+    </div>
+
+    <div class="btns">
+      <button id="toggle-pause" class="active">Pause</button>
+      <button id="hyper-warp">Hyper-Warp</button>
+    </div>
+
+    <div class="stats">
+      <span>16 Vertices · 32 Edges</span>
+      <span>Clearance: <b>0.35 mm</b></span>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 1000);
+    camera.position.set(0, 85, 135);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+
+    // Lighting
+    scene.add(new THREE.AmbientLight(0x334155, 1.4));
+    const key = new THREE.PointLight(0x00f2fe, 1800, 300);
+    key.position.set(60, 80, 60);
+    scene.add(key);
+    const rim = new THREE.PointLight(0xa855f7, 1600, 300);
+    rim.position.set(-70, -50, -60);
+    scene.add(rim);
+
+    // Starfield particles
+    const starGeo = new THREE.BufferGeometry();
+    const starPos = new Float32Array(900 * 3);
+    for (let i = 0; i < starPos.length; i++) starPos[i] = (Math.random() - 0.5) * 420;
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.9, transparent: true, opacity: 0.45 })));
+
+    // 3 Concentric Gimbal Rings (matching OpenSCAD proportions)
+    const ringMat = (color, emissive) => new THREE.MeshStandardMaterial({
+      color, emissive, emissiveIntensity: 0.25, metalness: 0.85, roughness: 0.22
+    });
+
+    const ringSpecs = [
+      { r: 50, tube: 2.1, mat: ringMat(0x1e293b, 0x00f2fe) },
+      { r: 44, tube: 2.0, mat: ringMat(0x1e293b, 0x38bdf8) },
+      { r: 38, tube: 1.9, mat: ringMat(0x1e293b, 0xa855f7) },
+    ];
+
+    const ringGroups = [];
+    let parent = scene;
+    ringSpecs.forEach((spec, idx) => {
+      const grp = new THREE.Group();
+      const mesh = new THREE.Mesh(new THREE.TorusGeometry(spec.r, spec.tube, 20, 96), spec.mat);
+      grp.add(mesh);
+
+      // Add glowing pivot nodes on alternating axes
+      const pinGeo = new THREE.ConeGeometry(1.6, 5.5, 16);
+      const pinMat = new THREE.MeshBasicMaterial({ color: idx % 2 === 0 ? 0x00f2fe : 0xa855f7 });
+      [-1, 1].forEach(s => {
+        const pin = new THREE.Mesh(pinGeo, pinMat);
+        if (idx % 2 === 0) {
+          pin.position.set(s * (spec.r - 2.4), 0, 0);
+          pin.rotation.z = s * Math.PI / 2;
+        } else {
+          pin.position.set(0, s * (spec.r - 2.4), 0);
+          pin.rotation.z = s > 0 ? Math.PI : 0;
+        }
+        grp.add(pin);
+      });
+
+      parent.add(grp);
+      ringGroups.push(grp);
+      parent = grp;
+    });
+
+    // 4D Tesseract (16 vertices, 32 edges)
+    const verts4D = [];
+    for (let i = 0; i < 16; i++) {
+      verts4D.push([
+        (i & 1) ? 1 : -1,
+        (i & 2) ? 1 : -1,
+        (i & 4) ? 1 : -1,
+        (i & 8) ? 1 : -1
+      ]);
+    }
+    const edges4D = [];
+    for (let i = 0; i < 16; i++) {
+      for (let b = 0; b < 4; b++) {
+        const j = i ^ (1 << b);
+        if (j > i) edges4D.push([i, j]);
+      }
+    }
+
+    const coreGroup = new THREE.Group();
+    parent.add(coreGroup);
+
+    const edgeMeshes = edges4D.map(([a, b]) => {
+      const isCross = (a & 8) !== (b & 8);
+      const geo = new THREE.CylinderGeometry(0.55, 0.55, 1, 10);
+      const mat = new THREE.MeshBasicMaterial({
+        color: isCross ? 0xa855f7 : 0x00f2fe
+      });
+      const m = new THREE.Mesh(geo, mat);
+      coreGroup.add(m);
+      return m;
+    });
+
+    const nodeGeo = new THREE.SphereGeometry(1.15, 14, 14);
+    const nodeMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const nodeMeshes = verts4D.map(() => {
+      const m = new THREE.Mesh(nodeGeo, nodeMat);
+      coreGroup.add(m);
+      return m;
+    });
+
+    // UI state
+    let paused = false;
+    let warp = false;
+    let axw = 0, ayw = 0, azw = 0, t = 0;
+    const up = new THREE.Vector3(0, 1, 0);
+
+    const elXW = document.getElementById('xw');
+    const elYW = document.getElementById('yw');
+    const elG  = document.getElementById('gimbal');
+    const elW  = document.getElementById('wdist');
+
+    document.getElementById('toggle-pause').onclick = (e) => {
+      paused = !paused;
+      e.target.textContent = paused ? 'Resume' : 'Pause';
+      e.target.classList.toggle('active', !paused);
+    };
+    document.getElementById('hyper-warp').onclick = (e) => {
+      warp = !warp;
+      e.target.classList.toggle('active', warp);
+      elXW.value = warp ? 2.5 : 1.0;
+      elYW.value = warp ? 1.8 : 0.65;
+      elG.value  = warp ? 2.4 : 1.0;
+    };
+
+    function project4D([x, y, z, w], axw, ayw, azw, wDist) {
+      // XW plane rotation
+      let nx = x * Math.cos(axw) - w * Math.sin(axw);
+      let nw = x * Math.sin(axw) + w * Math.cos(axw);
+      x = nx; w = nw;
+      // YW plane rotation
+      let ny = y * Math.cos(ayw) - w * Math.sin(ayw);
+      nw = y * Math.sin(ayw) + w * Math.cos(ayw);
+      y = ny; w = nw;
+      // ZW plane rotation
+      let nz = z * Math.cos(azw) - w * Math.sin(azw);
+      nw = z * Math.sin(azw) + w * Math.cos(azw);
+      z = nz; w = nw;
+
+      const scale = 26 / (wDist - w);
+      return new THREE.Vector3(x * scale, y * scale, z * scale);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const sxw = parseFloat(elXW.value);
+      const syw = parseFloat(elYW.value);
+      const sg  = parseFloat(elG.value);
+      const wd  = parseFloat(elW.value);
+
+      document.getElementById('v-xw').textContent = sxw.toFixed(2) + '×';
+      document.getElementById('v-yw').textContent = syw.toFixed(2) + '×';
+      document.getElementById('v-gimbal').textContent = sg.toFixed(2) + '×';
+      document.getElementById('v-dist').textContent = wd.toFixed(2);
+
+      if (!paused) {
+        t += 0.016;
+        axw += 0.014 * sxw;
+        ayw += 0.011 * syw;
+        azw += 0.008 * syw;
+
+        ringGroups[0].rotation.y = Math.sin(t * 0.7 * sg) * 0.45;
+        ringGroups[1].rotation.x += 0.012 * sg;
+        ringGroups[2].rotation.y += 0.018 * sg;
+      }
+
+      const pts = verts4D.map(v => project4D(v, axw, ayw, azw, wd));
+      pts.forEach((p, i) => nodeMeshes[i].position.copy(p));
+
+      edges4D.forEach(([a, b], idx) => {
+        const p1 = pts[a], p2 = pts[b];
+        const m = edgeMeshes[idx];
+        m.position.copy(p1).add(p2).multiplyScalar(0.5);
+        const dir = new THREE.Vector3().subVectors(p2, p1);
+        const len = dir.length();
+        m.scale.set(1, len, 1);
+        m.quaternion.setFromUnitVectors(up, dir.normalize());
+      });
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+
+    animate();
+  </script>
+</body>
+</html>

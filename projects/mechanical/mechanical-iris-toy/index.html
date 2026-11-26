@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mechanical Iris Toy | bude-made-3d-vault</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="tag">KINETIC MECHANISM · 3D PRINTABLE TOY</div>
+      <h1>Mechanical Iris Box</h1>
+      <p class="desc">8-blade cam-driven aperture toy. Twist the actuator ring to swing all 8 blades open and shut.</p>
+
+      <section class="card">
+        <h2>Live Mechanism Control</h2>
+        <div class="ctrl">
+          <label>Aperture Open <span id="vOpen">55%</span></label>
+          <input id="aperture" type="range" min="0" max="100" value="55">
+        </div>
+        <div class="ctrl">
+          <label>Auto-Cycle Speed <span id="vSpeed">1.0×</span></label>
+          <input id="speed" type="range" min="0.2" max="3.0" step="0.1" value="1.0">
+        </div>
+        <button id="autoCycle" class="btn-primary active">Auto-Cycle: ON</button>
+      </section>
+
+      <section class="card">
+        <h2>Assembly & Inspection</h2>
+        <div class="segmented" id="viewMode">
+          <button data-mode="assembled" class="active">Assembled</button>
+          <button data-mode="exploded">Exploded</button>
+          <button data-mode="printbed">Print Bed</button>
+        </div>
+        <label class="check"><input id="xray" type="checkbox"> X-Ray Cam Ring (See Pin Slots)</label>
+      </section>
+
+      <section class="card">
+        <h2>Export Printable STLs</h2>
+        <div class="btn-grid">
+          <button id="expBase" class="btn-sec">Base .STL</button>
+          <button id="expRing" class="btn-sec">Cam Ring .STL</button>
+          <button id="expBlade" class="btn-sec">1× Blade .STL</button>
+          <button id="expPlate" class="btn-sec">Full Plate .STL</button>
+        </div>
+      </section>
+
+      <div class="specs">
+        <div><span>Outer Diameter</span><strong>88.0 mm</strong></div>
+        <div><span>Clearance</span><strong>0.30 mm</strong></div>
+        <div><span>Parts</span><strong>10 (1 Base, 1 Ring, 8 Blades)</strong></div>
+        <div><span>Supports</span><strong>None Required</strong></div>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <div id="canvas-wrap"></div>
+      <div class="hint">Drag to orbit · Scroll to zoom · Toggle X-Ray to watch cam pins track inside the radial slots</div>
+    </main>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
