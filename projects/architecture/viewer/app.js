@@ -1367,9 +1367,9 @@ class Viewer {
     }
     if (!S.flights.length) return;
     for (const f of S.flights) {
-      const [xa, ya, xb, yb] = f.rect, [dx, dy] = f.dir, len = dx ? xb - xa : yb - ya;
-      for (let k = 0; k < n; k++) {
-        const s0 = k / n * len, s1 = (k + 1) / n * len;
+      const [xa, ya, xb, yb] = f.rect, [dx, dy] = f.dir, len = dx ? xb - xa : yb - ya, nf = f.n || n;   // f.n: a shorter flight
+      for (let k = 0; k < nf; k++) {
+        const s0 = k / nf * len, s1 = (k + 1) / nf * len;
         step(dx ? (dx > 0 ? [xa + s0, ya, xa + s1, yb] : [xb - s1, ya, xb - s0, yb])
           : (dy > 0 ? [xa, ya + s0, xb, ya + s1] : [xa, yb - s1, xb, yb - s0]), f.h0 + (k + 1) * r);
       }

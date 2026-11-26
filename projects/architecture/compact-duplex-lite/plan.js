@@ -87,8 +87,8 @@ export const THEME = {
   dado: { h: 3, color: BLUE },
 };
 
-// Dog-legged stair (see stairPlan): per storey two flights of 9 treads (10") and 10 risers (6.6"), 3'-5½" wide.
-export const STAIR = { rooms: ['stairs', 'stair_upper'], riser: 0.55, treads: 9, tread: 10 / 12 };
+// U-shaped stair (see stairPlan): per storey flights of 7, 3 and 7 treads (10"), 20 risers (6.6"); treads = the long flights.
+export const STAIR = { rooms: ['stairs', 'stair_upper'], riser: 0.55, treads: 7, tread: 10 / 12 };
 
 const SUITE_NOTES = {
   bed: ['King bed, two side tables and a TV wall', 'Bed head to the south wall, west windows onto the garden, a thinnai seat under the wide one'],
@@ -138,22 +138,26 @@ export const ROOMS = [
       'One hall with the family hall; two north windows, one clean rectangle under the work studio',
       'The pooja opens off its east wall'] },
   { id: 'pooja', name: 'Pooja Room', local: 'பூஜை அறை', level: 0, group: 'Living', floor: 'athangudi',
-    rects: [[51.5, 32.25, 57.5, 46]], label: [54.5, 36.4], labelScale: 0.7,
+    rects: [[51.5, 32.25, 57.5, 39.75]], label: [54.5, 34.4], labelScale: 0.7,
     notes: ['In the north-east corner of the house (Ishanya), the place Vastu likes best for a pooja; opens off the oonjal hall',
-      'Altar on the east wall, straight ahead of the door: you face east while praying; room for the family to sit together',
+      'Altar on the east wall: you face east while praying; the treasure room door beside it',
       'Work studio above it, no bathroom beside or above; guests in the formal living do not pass it'] },
+  { id: 'treasure', name: 'Treasure Room', local: 'கருவூலம்', level: 0, group: 'Living', floor: 'oxide',
+    rects: [[51.5, 39.75, 57.5, 46]], label: [54.5, 42.6], labelScale: 0.55,
+    notes: ['The front half of the old pooja room: a strongroom entered only through the pooja, behind the altar',
+      'No windows; a steel almirah and shelves'] },
   { id: 'dining', name: 'Dining', local: 'சாப்பாட்டு அறை', level: 0, group: 'Living', floor: 'oxide',
-    rects: [[0, 29, 19.5, 37.5]], label: [13.6, 35.6], labelW: 6,
-    notes: ['Where the car porch was: a 6–8 seater beside the kitchen, windows south onto the thinnai',
-      'A 7\'-4" opening into the family hall\'s TV corner; a breakfast counter into the kitchen',
-      'Hand-wash basin on the stair wall'] },
+    rects: [[0, 32.5, 19.5, 37.5], [15.5, 29, 19.5, 32.5]], label: [13.6, 35.6], labelW: 6,
+    notes: ['Where the car porch was: a six-seater beside the kitchen, window south onto the thinnai',
+      'One open space with the U stair, which climbs out of it; a 7\'-4" opening into the family hall\'s TV corner',
+      'Breakfast counter into the kitchen; hand-wash basin on the kitchen wall'] },
 
   // ---- Kitchen (south-east corner: Agni, the Vastu place for fire) ------------
   { id: 'kitchen', name: 'Kitchen', local: 'சமையலறை', level: 0, group: 'Kitchen', floor: 'oxide',
     rects: [[0, 37.5, 19.5, 46]], label: [9.7, 42.2], labelW: 6,
     notes: ['South-east corner of the house (Agni): the hob in the kitchen\'s own south-east corner, the cook faces east',
       'Breakfast counter open to the dining: from it the family-hall TV shows across the dining; sink under the north window',
-      'Service door onto the outside wash; porch terrace above — never a bathroom'] },
+      'Porch terrace above — never a bathroom'] },
   { id: 'out_wash', name: 'Outside Wash', local: 'பாத்திரம் கழுவும் இடம்', level: 0, group: 'Kitchen', outdoor: true, floor: 'wet',
     rects: [[-5, 35.5, 0, 46]], label: [-2.9, 42.2], labelRot: 90, labelScale: 0.7,
     notes: ['Open, under the tiled eave, at the kitchen end of the thinnai, on an anti-skid floor that falls to a drain',
@@ -174,10 +178,10 @@ export const ROOMS = [
 
   // ---- Service -------------------------------------------------------------
   { id: 'stairs', name: 'Staircase', local: 'மாடிப்படி', level: 0, group: 'Circulation', floor: 'oxide',
-    rects: [[0, 21.125, 15.5, 29]], label: [7.6, 25.1], labelScale: 0.45, labelW: 6,
+    rects: [[0, 21.125, 15.5, 32.5]], label: [12.4, 25.1], labelScale: 0.45, labelW: 6,
     notes: ['Inside the house on the south side (Yama zone, where Vastu wants the stair); none in the centre or north-east',
-      'Dog-legged and clockwise: up south from the family hall, right across the landing on the south wall, back north',
-      '20 risers of 6.6" a storey, 10" treads, 3\'-5½" flights; pantry shelves under the top landing'] },
+      'U-shaped round an open well, clockwise: up south out of the dining, right along the south wall, right again and up north',
+      '7 + 3 + 7 treads, 20 risers of 6.6" a storey, 10" treads, 4\'-4" flights; no wall to the dining; pantry shelves under the top landing'] },
 
   // ---- Suite 2 (ground floor, south-west) ----------------------------------
   { id: 'bed2_bed', name: 'Bedroom 2', local: 'படுக்கையறை', level: 0, group: 'Suite 2', floor: 'oxide', bedroom: true,
@@ -292,9 +296,9 @@ export const ROOMS = [
 
   // ---- Circulation ---------------------------------------------------------
   { id: 'stair_upper', name: 'Stairwell', level: 1, group: 'Circulation', floor: 'oxide',
-    rects: [[0, 21.125, 15.5, 29]], floorRects: [[11.375, 21.125, 15.5, 29]], label: [13.4, 25.1], labelRot: 90, labelScale: 0.42, labelW: 5,
+    rects: [[0, 21.125, 15.5, 32.5]], floorRects: [[9.5, 21.125, 15.5, 32.5]], label: [13.4, 25.1], labelRot: 90, labelScale: 0.42, labelW: 5,
     notes: ['The stair arrives on a landing over its foot, straight into the lounge through a 6\' arch',
-      'The same dog-leg climbs on to the roof cabin'] },
+      'The same U climbs on to the roof cabin'] },
   { id: 'lounge', name: 'Upper Lounge', level: 1, group: 'Work & Leisure', floor: 'oxide',
     rects: [[19.5, 25.5, 41.25, 37.5], [19.5, 13.75, 41.25, 17.5], [19.5, 17.5, 25, 25.5], [33, 17.5, 41.25, 25.5], [15.5, 21.125, 19.5, 29]], label: [29.0, 27.3],
     notes: ['Family lounge and library wrapped round the courtyard void, open to it behind a 3\'-6" MS bar railing, no glass',
@@ -329,7 +333,7 @@ export const ROOMS = [
     notes: ['One straight front with the porch terrace, over the sit-out and portico, up to the work studio\'s wall',
       'Open to the porch terrace; its double doors into the lounge are the one door to both'] },
   { id: 'terrace_porch', name: 'Porch Terrace', level: 1, group: 'Terrace', outdoor: true, floor: 'stone',
-    rects: [[0, 29, 19.5, 46]], label: [10.0, 42.4],
+    rects: [[0, 32.5, 19.5, 46], [15.5, 29, 19.5, 32.5]], label: [10.0, 42.4],
     notes: ['On the kitchen and dining slab (no bathroom over the kitchen)',
       'No door of its own: reached through the front balcony; a window onto it from the lounge; seating for two'] },
   { id: 'terrace_rear', name: 'Studio Terrace', level: 1, group: 'Terrace', outdoor: true, floor: 'stone',
@@ -340,7 +344,7 @@ export const ROOMS = [
 
   // ═══════════════════════════ ROOF TERRACE ═══════════════════════════════
   { id: 'stair_roof', name: 'Stair Cabin', level: 2, group: 'Utilities', floor: 'oxide',
-    rects: [[0, 21.125, 15.5, 29]], floorRects: [[11.375, 21.125, 15.5, 29]], label: [13.4, 25.1], labelRot: 90, labelScale: 0.42, labelW: 5,
+    rects: [[0, 21.125, 15.5, 32.5]], floorRects: [[9.5, 21.125, 15.5, 32.5]], label: [13.4, 25.1], labelRot: 90, labelScale: 0.42, labelW: 5,
     notes: ['Stair head-room (mumty), opening into the service room', 'Heavy in the south, as Vastu prefers'] },
   { id: 'service_room', name: 'Service Room', level: 2, group: 'Utilities', floor: 'wet',
     rects: [[0, 0, 19.5, 21.125], [15.5, 21.125, 19.5, 29]], label: [9.75, 18.2], labelW: 7,
@@ -370,9 +374,11 @@ export const ROOMS = [
 export const BEAMS = [
   { level: 1, axis: 'h', c: 12.625, a: 14.125, b: 19.5 },    // bedroom | dressing room, over suite 2's wardrobe
   { level: 2, axis: 'v', c: 19.5, a: 21.125, b: 29 },        // service room's east wall, over the lounge by the stair
+  { level: 1, axis: 'h', c: 32.5, a: 0, b: 7 }, { level: 1, axis: 'h', c: 32.5, a: 7, b: 15.5 },   // stairwell over the open dining
+  { level: 1, axis: 'v', c: 15.5, a: 29, b: 32.5 },
 ];
 // Room pairs with no masonry wall between them (open plan, glass, open terrace).
-export const OPEN = [['courtyard', 'family'], ['ots', 'lounge']];
+export const OPEN = [['courtyard', 'family'], ['ots', 'lounge'], ['stairs', 'dining']];
 // Of those, the ones closed by full-height glass sliding walls.
 export const GLASS = [];
 // Rooms joined vertically (for reachability).
@@ -384,7 +390,7 @@ export const RAILS = [
 ];
 
 // Extra columns beyond the wall junctions (none: timber pillars carry the portico front and the courtyard corners).
-export const EXTRA_COLUMNS = [[14.125, 21.125]];   // on the master bath's back wall line: keeps the grid now the wall below stops short
+export const EXTRA_COLUMNS = [[14.125, 21.125], [7, 32.5]];   // + the post at the stair foot under the stairwell wall   // on the master bath's back wall line: keeps the grid now the wall below stops short
 
 // Doors sit on a wall centre-line. type: single | double | slide | shutter | grille | arch | opening.
 // into: room the leaf swings into. hinge: 'a' = low-coordinate jamb, 'b' = high.
@@ -394,11 +400,12 @@ export const DOORS = [
   { level: 0, x: 39, y: 31, w: 4, type: 'arch' },                       // foyer → family hall, to the right of the lamp
   { level: 0, x: 41.25, y: 34.875, w: 4, type: 'arch' },                // foyer → formal living
   { level: 0, x: 41.25, y: 23.75, w: 9, type: 'opening' },              // family hall ↔ oonjal hall: one hall on a beam
-  { level: 0, x: 54.5, y: 32.25, w: 3, type: 'double', into: 'pooja' }, // oonjal hall → pooja, facing the altar
+  { level: 0, x: 54.5, y: 32.25, w: 3, type: 'double', into: 'pooja' }, // oonjal hall → pooja
+  { level: 0, x: 53.1, y: 39.75, w: 2.5, type: 'single', into: 'treasure', hinge: 'a', name: 'Strongroom door' },   // pooja → treasure room
   { level: 0, x: 15.5, y: 27.0, w: 3, type: 'arch' },                   // family hall → stair foot
   { level: 0, x: 19.5, y: 33.25, w: 7.3, type: 'opening' },             // dining ↔ family hall's TV corner
   { level: 0, x: 11, y: 37.5, w: 13, type: 'opening' },                 // dining ↔ kitchen, over the breakfast counter
-  { level: 0, x: 0, y: 42.1, w: 2.75, type: 'single', into: 'kitchen', hinge: 'b', name: 'Service door' },   // onto the outside wash
+  { level: 0, x: 0, y: 33.9, w: 2.5, type: 'single', into: 'dining', hinge: 'a', name: 'Service door' },   // dining → outside wash
   { level: 0, x: 17.5, y: 21.125, w: 2.75, type: 'single', into: 'bed2_wardrobe', hinge: 'a' },
   { level: 0, x: 14.125, y: 10.4, w: 3, type: 'single', into: 'bed2_bed', hinge: 'b' },
   { level: 0, x: 9.775, y: 14.6, w: 3, type: 'single', into: 'bed2_bath', hinge: 'a' },       // parents' bath: 3' door
@@ -447,14 +454,13 @@ export const WINDOWS = [
   { level: 0, x: 0, y: 17.6, w: 2.5, sill: 5, head: 7 },        // suite 2 bath, by the tub
   { level: 0, x: 15.4, y: 0, w: 1.5, sill: 5, head: 7 },        // suite 2 wardrobe, over the aisle
   { level: 0, x: 0, y: 25.05, w: 3, sill: 6.5, head: 9.5 },     // stair, south, at the mid landing
-  { level: 0, x: 0, y: 33.25, w: 4, sill: 2.5, head: 7 },       // dining, south onto the thinnai
+  { level: 0, x: 0, y: 36.3, w: 1.8, sill: 1.5, head: 8 },       // dining, south onto the thinnai
   { level: 0, x: 9.75, y: 46, w: 5, sill: 3.5, head: 7 },       // kitchen, east, over the counter
   { level: 0, x: 19.5, y: 44, w: 2.5, sill: 3.5, head: 7 },     // kitchen, north, over the sink
   { level: 0, x: 24.5, y: 0, w: 4, sill: 2.5, head: 7 },        // bedroom 3, west onto the back garden
   { level: 0, x: 33.3, y: 0, w: 2, sill: 5, head: 7 },          // bedroom 3 bath
   { level: 0, x: 26.25, y: 37.5, w: 5.5, sill: 1.5, head: 8 },  // family TV corner → sit-out: wide, jali shutters
   { level: 0, x: 48.4, y: 46, w: 4.5, sill: 2, head: 7.5 },       // formal living, east
-  { level: 0, x: 57.5, y: 40, w: 4.5, sill: 2.5, head: 7 },     // pooja, north
   { level: 0, x: 41.25, y: 43.75, w: 3, sill: 2.5, head: 7 },   // formal living → sit-out
   { level: 0, x: 57.5, y: 22.1, w: 4.5, sill: 2.5, head: 7 },   // oonjal hall, north
   { level: 0, x: 57.5, y: 29, w: 2.5, sill: 3.5, head: 7 },     // oonjal hall, north
@@ -482,7 +488,7 @@ export const WINDOWS = [
   { level: 1, x: 0, y: 17.6, w: 2.5, sill: 5, head: 7 },        // master bath, by the tub
   { level: 1, x: 15.75, y: 0, w: 4, sill: 2.5, head: 7 },       // master bedroom, west, at the sitting corner
   { level: 1, x: 0, y: 25.05, w: 3, sill: 6.5, head: 9.5 },     // stair, south, at the mid landing
-  { level: 1, x: 19.5, y: 32.5, w: 3.5, sill: 2.5, head: 7 },   // lounge → porch terrace
+  { level: 1, x: 19.5, y: 34.5, w: 3.5, sill: 2.5, head: 7 },   // lounge → porch terrace
   { level: 1, x: 17.5, y: 29, w: 2.75, sill: 2.5, head: 7 },    // lounge by the stair → porch terrace, where its door was
   { level: 1, x: 24.5, y: 37.5, w: 3.5, sill: 2.5, head: 7 },   // lounge → balcony
   { level: 1, x: 57.5, y: 25.4, w: 5, sill: 2.5, head: 7 },     // work studio, north, over the desk
@@ -504,7 +510,7 @@ export const TAGS = [
   { level: 0, room: 'bed2_wardrobe', text: '3 · DRY', x: 11.9, y: 18.3 },
   ...BATH_TAGS.map(([text, x]) => ({ level: 1, room: 'master_bath', text, x, y: 15.4 })),
   { level: 1, room: 'master_wardrobe', text: '4 · DRY', x: 11.9, y: 18.3 },
-  { level: 0, room: 'stairs', text: 'UP', x: 13.3, y: 27.0 },
+  { level: 0, room: 'stairs', text: 'UP', x: 10.6, y: 28.85 },
   { level: 1, room: 'stair_upper', text: 'UP · DN', x: 13.3, y: 25.05 },
   { level: 2, room: 'stair_roof', text: 'DN', x: 13.3, y: 25.05 },
   { level: 0, text: 'MAIN GATE', x: 44, y: 112.4, ground: true },
@@ -588,17 +594,20 @@ export const FURNITURE = [
   { level: 0, t: 'plant', x: 56.4, y: 19.6, s: 1.0 },
 
   // Pooja (altar on the east wall, you face east)
-  { level: 0, t: 'altar', x: 54.5, y: 44.5, w: 3.6, rot: 180 },
-  { level: 0, t: 'nilavilakku', x: 52.5, y: 44.2 }, { level: 0, t: 'nilavilakku', x: 56.5, y: 44.2 },
-  { level: 0, t: 'rug', x: 54.5, y: 40.6, w: 3.6, d: 3.6 },
+  { level: 0, t: 'altar', x: 55.75, y: 38.4, w: 2.4, rot: 180 },
+  { level: 0, t: 'nilavilakku', x: 54.8, y: 36.9 }, { level: 0, t: 'nilavilakku', x: 56.7, y: 36.9 },
+  { level: 0, t: 'rug', x: 54.5, y: 34.8, w: 3.6, d: 3.6 },
+  // Treasure room: steel almirah on the east wall, shelves on the north
+  { level: 0, t: 'wardrobe', x: 54.5, y: 44.6, len: 4, rot: 180 },
+  { level: 0, t: 'shelves', x: 56.35, y: 41.5, len: 2.8, rot: 270 },
 
   // Stair foot: pantry racks under the top landing
   { level: 0, t: 'racks', x: 13.3, y: 22.125, len: 3.8 },
 
   // Dining (where the car porch was): table for six, basin on the stair wall
-  { level: 0, t: 'diningTable', x: 6.6, y: 33.25, len: 6.5, wid: 3 },
-  { level: 0, t: 'basinCounter', x: 13.0, y: 30.1, w: 2.4 },
-  { level: 0, t: 'plant', x: 1.2, y: 36.5, s: 0.9 },
+  { level: 0, t: 'diningTable', x: 13.55, y: 33.45, len: 6.25, wid: 2.5 },
+  { level: 0, t: 'basinCounter', x: 3.35, y: 36.4, w: 2.2, rot: 180 },
+  { level: 0, t: 'plant', x: 6.6, y: 25.9, s: 0.9 },                    // in the stair well
 
   // Kitchen (south-east): east-wall counter with the hob in the SE corner (cook faces east) and the sink in the NE;
   // on the dining side a breakfast counter open above (the family-hall TV shows over it), fridge in the SW
@@ -644,8 +653,8 @@ export const FURNITURE = [
   // Thinnai: pillars only (up to the underside of the tiled roof); the floor stays plain
   ...[0.6, 9, 17.6, 25.8, 32.2, 40.6, 45.4].map(y => ({ level: 0, t: 'keralaColumn', x: -4.4, y, h: 8.9 })),
   // Outside wash: dish counter between the dining window and the service door, cleaning trough past the door
-  { level: 0, t: 'dishSink', x: -1.375, y: 38, len: 4.6, rot: 270 },
-  { level: 0, t: 'cleanTrough', x: -1.675, y: 44.8, rot: 270 },
+  { level: 0, t: 'dishSink', x: -1.375, y: 40.6, len: 4.6, rot: 270 },
+  { level: 0, t: 'cleanTrough', x: -1.675, y: 45.2, rot: 270 },
 
   // Car shed on the forecourt pad: four slim steel posts, a tiled roof, criss-cross pavers under it (SITE.paving)
   yard({ t: 'carport', x: 9.8, y: 63, w: 11.5, d: 19 }),
@@ -665,7 +674,7 @@ export const FURNITURE = [
   { level: 0, t: 'mural', art: 'tanjore', x: 51.2, y: 39.5, w: 3.2, h: 3.6, y0: 3.6, rot: 270 },                // formal living, above the sofa
   { level: 0, t: 'mural', art: 'chettinad', x: 19.8, y: 17.4, w: 5, h: 3.2, y0: 4.2, rot: 90 },         // family hall, south wall
   { level: 0, t: 'mural', art: 'chettinad', x: 47.4, y: 18.8, w: 4, h: 2.6, y0: 4.2 },                 // oonjal hall, behind the swing
-  { level: 0, t: 'mural', art: 'elephant', x: 6.6, y: 29.3, w: 4.4, h: 2.4, y0: 4.0 },                 // dining, on the stair wall
+  { level: 0, t: 'mural', art: 'elephant', x: 17.5, y: 29.3, w: 3, h: 2.2, y0: 4.0 },                 // dining, on the family-hall wall
   { level: 0, t: 'mural', art: 'peacock', x: 49.4, y: 31.95, w: 3.6, h: 3.0, y0: 4.2, rot: 180 },        // oonjal hall, on the formal living's wall
   { level: 0, t: 'mural', art: 'elephant', x: 19.8, y: 7.6, w: 3.6, h: 2.2, y0: 4.2, rot: 90 },         // bedroom 3, above the bed
   { level: 0, t: 'mural', art: 'chettinad', x: 0.425, y: 6.2, w: 3.6, h: 2.6, y0: 4.2, rot: 90 },       // bedroom 2, above the bed
@@ -925,7 +934,7 @@ export function columns() {
   for (const r of wallRuns(0)) for (const p of r.axis === 'h' ? [[r.a, r.c], [r.b, r.c]] : [[r.c, r.a], [r.c, r.b]]) put(p);
   EXTRA_COLUMNS.forEach(put);
   // the thinnai has its own timber pillars; the pooja's partition and the suite baths' partition need none
-  const partition = ['51.500,32.250', '51.500,46.000', '9.775,12.625', '9.775,21.125'];
+  const partition = ['51.500,32.250', '51.500,46.000', '51.500,39.750', '57.500,39.750', '9.775,12.625', '9.775,21.125'];
   return (_cols = [...pts.values()].filter(([x, y]) => (x >= 0 || y > 60) && !partition.includes(`${x.toFixed(3)},${y.toFixed(3)}`)));
 }
 const onRun = ([x, y], r) => r.axis === 'h'
@@ -958,20 +967,23 @@ export function clearRect(room, i = 0) {
     x1 - tOn('v', x1, y0, y1) / 2, y1 - tOn('h', y1, x0, x1) / 2];
 }
 
-// Dog-legged stair inside the house on the south side, one run per storey (0: ground → first, 1: first → roof):
-// flight 1 climbs south (east half) from the foot by the family hall to a full-width landing on the south wall, the
-// stair turns right (clockwise) and flight 2 climbs back north (west half) to the landing over the foot. A mid wall
-// runs between the flights.
+// U-shaped (open-well) stair inside the house on the south side, open to the dining, one run per storey (0: ground →
+// first, 1: first → roof): flight 1 (7 treads) climbs south out of the dining, turns right onto flight 2 (3 treads) along
+// the south wall, turns right again and flight 3 (7 treads) climbs north to the landing over the foot. Clockwise.
 export function stairPlan(storey = 0) {
-  if (!STAIR.rooms[storey]) return { flights: [], landings: [], rails: [] };   // no stair up from the roof terrace
-  const [x0, y0, x1, y1] = clearRect(roomById.stairs), { riser: r, treads: n, tread } = STAIR, mid = (n + 1) * r;
-  const xm = x0 + 3.5, xf = xm + n * tread, ym = (y0 + y1) / 2, w0 = ym - 0.225, w1 = ym + 0.225;   // landing | flights | foot, south → north
+  const [x0, y0, , y1] = clearRect(roomById.stair_upper), { riser: r, treads: n, tread: t } = STAIR, nB = 3;
+  const w = (y1 - y0 - nB * t) / 2, xm = x0 + w, xf = xm + n * t, ya = y0 + w, yb = y1 - w;
+  const wellEdge = [[xf, ya, 0], [xf, yb, 0]];                     // the landing's edge over the well
+  if (!STAIR.rooms[storey]) return { flights: [], landings: [], rails: [wellEdge] };   // roof: landing only
+  const h = k => k * r;
+  const rails = [[[xf, yb, h(1)], [xm, yb, h(n)]], [[xm, yb, h(n + 2)], [xm, ya, h(n + nB + 1)]], [[xm, ya, h(n + nB + 3)], [xf, ya, h(2 * n + nB + 2)]]];
+  if (storey) rails.push(wellEdge);
+  else rails.push([[xf, y1, h(1)], [xm, y1, h(n)]], [[xm, y1, h(n + 1)], [x0, y1, h(n + 1)]]);   // dining side: no wall there
   return {
-    flights: [{ rect: [xm, w1, xf, y1], dir: [-1, 0], h0: 0 }, { rect: [xm, y0, xf, w0], dir: [1, 0], h0: mid }],
-    landings: [{ rect: [x0, y0, xm, y1], h: mid }],
-    foot: [xf, w1, x1, y1],
-    walls: [{ rect: [xm, w0, xf, w1], h: WALL_H + SLAB }],
-    rails: [], rise: 2 * mid, box: roomById.stairs.rects[0],
+    flights: [{ rect: [xm, yb, xf, y1], dir: [-1, 0], h0: 0 }, { rect: [x0, ya, xm, yb], dir: [0, -1], h0: h(n + 1), n: nB },
+      { rect: [xm, y0, xf, ya], dir: [1, 0], h0: h(n + nB + 2) }],
+    landings: [{ rect: [x0, yb, xm, y1], h: h(n + 1) }, { rect: [x0, y0, xm, ya], h: h(n + nB + 2) }],
+    foot: [xf, yb, xf + 3, y1], rails, rise: h(2 * n + nB + 3), box: roomById.stairs.rects[0],
   };
 }
 
